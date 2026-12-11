@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alexis Panliboton | Student Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Moonlit Ocean & Water Background -->
+    <div class="ocean-backdrop" aria-hidden="true">
+        <div class="stars-layer"></div>
+        <div class="moon-orb"></div>
+        <div class="moon-reflection"></div>
+        <canvas id="waterCanvas"></canvas>
+        <div class="ocean-waves">
+            <div class="wave wave-back"></div>
+            <div class="wave wave-mid"></div>
+            <div class="wave wave-front"></div>
+        </div>
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">A.</div>
+            <h2>Alexis</h2>
+            <p>Student Portfolio</p>
+        </div>
+        <nav class="navigation">
+            <a href="#home" class="nav-link active">⌂ <span>Profile</span></a>
+            <a href="#activities" class="nav-link">▤ <span>Activities</span></a>
+            <a href="#reporting" class="nav-link">◫ <span>Reporting</span></a>
+            <a href="#project" class="nav-link">⌁ <span>Project</span></a>
+            <a href="#quote" class="nav-link">✦ <span>Quote</span></a>
+        </nav>
+        <div class="sidebar-quote">
+            <p>"The Cave You Fear Holds The Treasure You Seek."</p>
+        </div>
+        <div class="sidebar-footer">
+            PERSONAL WEBSITE · 2026
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <header class="topbar">
+            <div class="breadcrumb">MY PORTFOLIO / <span>PROFILE</span></div>
+            <div class="topbar-right">
+                <span class="status"><span class="status-dot"></span> Welcome to my space</span>
+                <button id="themeToggle" class="icon-button" title="Toggle theme">☼</button>
+            </div>
+        </header>
+
+        <!-- 1. PROFILE / HOME -->
+        <section id="home" class="hero section">
+            <div class="hero-content">
+                <p class="eyebrow">WELCOME TO MY PORTFOLIO</p>
+                <h1>Yahoo, I'm<br><span>Alexis Panliboton</span></h1>
+                <p class="hero-description">
+                    An average college student who will do everything to give his parents a comfortable life.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#activities" class="primary-button">Explore My Works ↗</a>
+                    <a href="#reporting" class="secondary-button">Reporting & Project</a>
+                </div>
+                <div class="hero-tags">
+                    <span>✦ Student</span>
+                    <span>✦ Creative Mind</span>
+                    <span>✦ Lifelong Learner</span>
+                </div>
+            </div>
+            <div class="hero-art">
+                <div class="art-label label-top">— MY OWN LITTLE WORLD</div>
+                <div class="art-frame">
+                    <div class="art-placeholder"></div>
+                </div>
+                <div class="art-label label-bottom">BLUE HOUR · 01</div>
+                <div class="floating-star star-one">✦</div>
+                <div class="floating-star star-two">✧</div>
+            </div>
+        </section>
+
+        <!-- QUICK INFO -->
+        <section class="quick-info">
+            <div class="info-card">
+                <span class="info-icon">▣</span>
+                <div>
+                    <p class="info-label">CURRENT STATUS</p>
+                    <h3>College Student</h3>
+                </div>
+            </div>
+            <div class="info-card">
+                <span class="info-icon">⌘</span>
+                <div>
+                    <p class="info-label">FIELD OF STUDY</p>
+                    <h3>Information Technology</h3>
+                </div>
+            </div>
+            <div class="info-card">
+                <span class="info-icon">✧</span>
+                <div>
+                    <p class="info-label">UNIVERSITY</p>
+                    <h3>CBSUA</h3>
+                </div>
+            </div>
+            <div class="info-card">
+                <span class="info-icon">◷</span>
+                <div>
+                    <p class="info-label">MY JOURNEY</p>
+                    <h3>Keep on Going</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. ACTIVITIES (SWIPEABLE CAROUSEL: PICTURE LEFT, DESCRIPTION RIGHT) -->
+        <section id="activities" class="section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">MY ACADEMIC JOURNEY</p>
+                    <h2>Activities</h2>
+                    <p class="section-description">
+                        Swipe left/right or use the arrows to browse through my activities. Each slide shows the screenshot on the left and its description on the right.
+                    </p>
+                </div>
+                <span class="section-number">01 / ACTIVITIES</span>
+            </div>
+
+            <div class="carousel-wrapper">
+                <div class="carousel-controls-top">
+                    <span class="slide-counter" id="slideCounter">01 / 06</span>
+                    <div class="carousel-arrows">
+                        <button type="button" class="carousel-btn" id="prevSlide" aria-label="Previous activity">←</button>
+                        <button type="button" class="carousel-btn" id="nextSlide" aria-label="Next activity">→</button>
+                    </div>
+                </div>
+
+                <div class="carousel-viewport" id="carouselViewport">
+                    <div class="carousel-track" id="carouselTrack">
+
+                        <!-- Slide 1: Activity #1 -->
+                        <article class="activity-slide">
+                            <div class="slide-media">
+                                <img src="imagesactivity1.png" alt="Activity #1: Human Algorithm Screenshot" draggable="false">
+                            </div>
+                            <div class="slide-info">
+                                <span class="activity-type">ACTIVITY 01</span>
+                                <h3>Activity #1: Human Algorithm</h3>
+                                <p>
+                                    Designed a step-by-step human algorithm demonstrating clear sequential instructions, logical decision-making, and structured problem solving before translating tasks into code.
+                                </p>
+                                <div class="slide-actions">
+                                    <button class="view-button"
+                                        data-title="Activity #1: Human Algorithm"
+                                        data-description="Step-by-step human algorithm output demonstrating clear sequential logic and structured problem solving."
+                                        data-file="imagesactivity1.png">View Full Image ↗</button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Slide 2: Activity #2 -->
+                        <article class="activity-slide">
+                            <div class="slide-media">
+                                <img src="imagesactivity2.png" alt="Activity #2: Flowchart & Pseudocode Screenshot" draggable="false">
+                            </div>
+                            <div class="slide-info">
+                                <span class="activity-type">ACTIVITY 02</span>
+                                <h3>Activity #2: THE EVOLUTION OF COMPUTING TECHNOLOGY</h3>
+                                <p>
+                                    A short look at how pioneers like Charles Babbage, Ada Lovelace, Alan Turing, John von Neumann, and Grace Hopper—alongside modern innovators—shaped computing from early calculating machines and mainframes to personal computers, the internet, and smart systems.
+                                </p>
+                                <div class="slide-actions">
+                                    <button class="view-button"
+                                        data-title="Activity #2: Flowchart & Pseudocode"
+                                        data-description="Structured flowchart and pseudocode mapping program inputs, decisions, and outputs."
+                                        data-file="imagesactivity2.png">View Full Image ↗</button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Slide 3: Activity #3 -->
+                        <article class="activity-slide">
+                            <div class="slide-media">
+                                <img src="imagesactivity3.png" alt="Activity #3: Problem Solving & Logic Screenshot" draggable="false">
+                            </div>
+                            <div class="slide-info">
+                                <span class="activity-type">ACTIVITY 03</span>
+                                <h3>Activity #3: Computer Generation</h3>
+                                <p>
+                                    An overview of the five major stages of computer evolution—from vacuum tubes and transistors to integrated circuits, microprocessors, and modern AI-driven systems—highlighting how hardware became faster, smaller, and smarter over time.
+                                </p>
+                                <div class="slide-actions">
+                                    <button class="view-button"
+                                        data-title="Activity #3: Problem Solving & Logic"
+                                        data-description="Analytical problem-solving output applying core computing and logic principles."
+                                        data-file="imagesactivity3.png">View Full Image ↗</button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Slide 4: Activity #4.1 -->
+                        <article class="activity-slide">
+                            <div class="slide-media">
+                                <img src="imageactivity4.1s.png" alt="Activity #4.1 Workstation Architecture Screenshot" draggable="false">
+                            </div>
+                            <div class="slide-info">
+                                <span class="activity-type">ACTIVITY 04.1</span>
+                                <h3>Activity #4.1: High-Performance Workstation Design and Hardware Architecture</h3>
+                                <p>
+                                    Specified and evaluated hardware architecture components—including processor, memory, storage, and GPU compatibility—for a high-performance workstation build.
+                                </p>
+                                <div class="slide-actions">
+                                    <button class="view-button"
+                                        data-title="Activity #4.1: High-Performance Workstation Design"
+                                        data-description="Hardware architecture specification and component evaluation (Part 1)."
+                                        data-file="imageactivity4.1s.png">View Full Image ↗</button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Slide 5: Activity #4.2 -->
+                        <article class="activity-slide">
+                            <div class="slide-media">
+                                <img src="imageactivity4.2.png" alt="Activity #4.2 Workstation Architecture Screenshot" draggable="false">
+                            </div>
+                            <div class="slide-info">
+                                <span class="activity-type">ACTIVITY 04.1</span>
+                                <h3>Activity #4.1: High-Performance Workstation Design and Hardware Architecture</h3>
+                                <p>
+                                    Completed system architecture documentation detailing power requirements, thermal management, and peripheral integration for optimal performance.
+                                </p>
+                                <div class="slide-actions">
+                                    <button class="view-button"
+                                        data-title="Activity #4.2: Workstation System Layout & Specs"
+                                        data-description="System architecture documentation, thermal design, and hardware integration (Part 2)."
+                                        data-file="imageactivity4.2.png">View Full Image ↗</button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Slide 6: Activity #5 -->
+                        <article class="activity-slide">
+                            <div class="slide-media">
+                                <img src="imageactivity5s.png" alt="Activity #5: Network Topology Screenshot" draggable="false">
+                            </div>
+                            <div class="slide-info">
+                                <span class="activity-type">ACTIVITY 05</span>
+                                <h3>Activity #5: Network Topology</h3>
+                                <p>
+                                    Modeled and analyzed network topologies illustrating node connections, data transmission paths, fault tolerance, and scalability across local networks.
+                                </p>
+                                <div class="slide-actions">
+                                    <button class="view-button"
+                                        data-title="Activity #5: Network Topology"
+                                        data-description="Network topology diagram and analysis of node connections and data paths."
+                                        data-file="imageactivity5s.png">View Full Image ↗</button>
+                                </div>
+                            </div>
+                        </article>
+
+                    </div>
+                </div>
+
+                <!-- Carousel Dots -->
+                <div class="carousel-dots" id="carouselDots"></div>
+            </div>
+        </section>
+
+        <!-- 3. REPORTING (SEPARATE SECTION - LINKS ONLY) -->
+        <section id="reporting" class="section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">CLASS PRESENTATION</p>
+                    <h2>Reporting</h2>
+                    <p class="section-description">
+                        Presentation slides and reporting materials.
+                    </p>
+                </div>
+                <span class="section-number">02 / REPORTING</span>
+            </div>
+
+            <div class="cards-two-col">
+                <article class="link-card">
+                    <p class="activity-type">REPORTING 01</p>
+                    <h3>Presentation 3.1</h3>
+                    <p>Click below to open my reporting presentation file on Google Drive.</p>
+                    <a href="https://drive.google.com/file/d/1kFc9wJHmYPYuLd0iR10MrXX6Ql-67Tt2/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="primary-button">
+                        Open Presentation 3.1 ↗
+                    </a>
+                </article>
+
+                <article class="link-card">
+                    <p class="activity-type">REPORTING 02</p>
+                    <h3>Presentation 3.2</h3>
+                    <p>Click below to open my reporting slide deck on Google Slides.</p>
+                    <a href="https://docs.google.com/presentation/d/132ZgNI6eNfx6XjW4h6o3zyYOS4j1oA5E/edit?usp=drive_link&ouid=107236609341190330381&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="primary-button">
+                        Open Presentation 3.2 ↗
+                    </a>
+                </article>
+            </div>
+        </section>
+
+        <!-- 4. PROJECT (SEPARATE SECTION - LINK ONLY) -->
+        <section id="project" class="section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">MY BUILDS & OUTPUTS</p>
+                    <h2>Project</h2>
+                    <p class="section-description">
+                        Projects I created and worked on.
+                    </p>
+                </div>
+                <span class="section-number">03 / PROJECT</span>
+            </div>
+
+            <div class="showcase-single">
+                <article class="link-card">
+                    <p class="activity-type">PROJECT 01</p>
+                    <h3>Project 1</h3>
+                    <p>Click below to view and access my project output.</p>
+                    <a href="https://drive.google.com/file/d/1EvsSDjOBN5cYqLoi_cTYjdUZ0bc1D_rF/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="primary-button">
+                        Open Project Link ↗
+                    </a>
+                </article>
+            </div>
+        </section>
+
+        <!-- 5. QUOTE / CLOSING -->
+        <section id="quote" class="section contact-section">
+            <div class="contact-box">
+                <p class="eyebrow">FAVORITE QUOTE</p>
+                <h2>“The Cave You Fear Holds <span>The Treasure You Seek.”</span></h2>
+                <p>This portfolio is a work in progress, just like me.
+                More activities, memories, and experiences will be added as I continue my journey.</p>
+                <a href="#home" class="primary-button">Back to Top ↑</a>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <p>© 2026 Alexis Panliboton · Student Portfolio</p>
+            <p>Beneath the moonlight & quiet waters ✦</p>
+        </footer>
+    </main>
+
+    <!-- IMAGE PREVIEW MODAL -->
+    <div class="modal" id="activityModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">✕</button>
+            <p class="eyebrow">ACTIVITY PREVIEW</p>
+            <h2 id="modalTitle">Activity Title</h2>
+            <p id="modalDescription">Activity description goes here.</p>
+            <div class="modal-image-preview" id="modalImageBox">
+                <img id="modalImage" src="" alt="Full Activity Preview">
+            </div>
+            <a id="modalLink" href="#" target="_blank" rel="noopener noreferrer" class="primary-button">Open Image in New Tab ↗</a>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
